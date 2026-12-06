@@ -31,11 +31,6 @@
     <permission android:name="${applicationId}.ENABLE_DISABLE_FREEFORM"
         android:protectionLevel="signature" />
 
-    <queries>
-        <package android:name="com.farmerbb.secondscreen.free" />
-        <package android:name="com.farmerbb.secondscreen" />
-    </queries>
-
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
