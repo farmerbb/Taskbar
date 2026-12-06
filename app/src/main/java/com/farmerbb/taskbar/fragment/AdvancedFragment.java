@@ -107,8 +107,9 @@ public class AdvancedFragment extends SettingsFragment {
         }
 
         if(!isAndroidx86 && !isLibrary
-                && U.isPlayStoreInstalled(getActivity())
-                && U.isPlayStoreRelease(getActivity())) {
+                && (U.isSecondScreenSameSignature(getActivity())
+                || (U.isPlayStoreInstalled(getActivity())
+                && U.isPlayStoreRelease(getActivity())))) {
             findPreference(PREF_SECONDSCREEN).setOnPreferenceClickListener(this);
             secondScreenPrefEnabled = true;
 

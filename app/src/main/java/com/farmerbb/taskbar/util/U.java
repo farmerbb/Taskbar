@@ -1689,6 +1689,32 @@ public class U {
         return false;
     }
 
+    // Returns true if the installed SecondScreen app is signed with the same
+    // signing key as this app.  Used to decide whether the SecondScreen
+    // integration can work: it relies on signature-level permissions, which
+    // are only granted when both apps share the same signing key.
+    @SuppressLint("PackageManagerGetSignatures")
+    public static boolean isSecondScreenSameSignature(Context context) {
+        String secondScreenPackageName = getSecondScreenPackageName(context);
+        if(secondScreenPackageName == null)
+            return false;
+
+        try {
+            PackageManager pm = context.getPackageManager();
+            Signature[] ownSignatures = pm.getPackageInfo(context.getPackageName(),
+                    PackageManager.GET_SIGNATURES).signatures;
+            Signature[] secondScreenSignatures = pm.getPackageInfo(secondScreenPackageName,
+                    PackageManager.GET_SIGNATURES).signatures;
+
+            for(Signature ownSignature : ownSignatures)
+                for(Signature secondScreenSignature : secondScreenSignatures)
+                    if(ownSignature.equals(secondScreenSignature))
+                        return true;
+        } catch (Exception ignored) {}
+
+        return false;
+    }
+
     public static boolean isExternalAccessDisabled(Context context) {
         if(isLibrary(context)) return true;
 
